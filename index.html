@@ -1,0 +1,1651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEUROVERSE — Intelligence Reimagined</title>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#070711;
+  --panel:#101020;
+  --panel2:#15152a;
+  --line:#ffffff13;
+  --text:#f6f4ff;
+  --muted:#9696b5;
+  --purple:#9b72ff;
+  --cyan:#36dcff;
+  --green:#56edb0;
+  --sidebar:245px;
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+button,input,textarea,select {font:inherit}
+
+button {cursor:pointer}
+
+#particles {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-3;
+  pointer-events:none;
+}
+
+.ambient {
+  position:fixed;
+  width:550px;
+  height:550px;
+  border-radius:50%;
+  filter:blur(150px);
+  opacity:.12;
+  background:#8050ff;
+  z-index:-2;
+  top:-100px;
+  right:5%;
+  pointer-events:none;
+  animation:ambientMove 12s infinite alternate;
+}
+
+@keyframes ambientMove {
+  to {transform:translate(-45vw,45vh);background:#00bfe9}
+}
+
+.sidebar {
+  width:var(--sidebar);
+  position:fixed;
+  left:0;
+  top:0;
+  bottom:0;
+  background:#0b0b18eF;
+  backdrop-filter:blur(25px);
+  border-right:1px solid var(--line);
+  padding:25px 16px;
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+  transition:.3s;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:8px 10px 30px;
+  font-family:Orbitron;
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.brand-icon {
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#a17bff,#26cfff);
+  border-radius:10px;
+  box-shadow:0 0 22px #8866ff77;
+}
+
+.brand span {color:var(--cyan)}
+
+.nav-label {
+  font-size:9px;
+  letter-spacing:2px;
+  color:#72728f;
+  padding:15px 12px 10px;
+  font-weight:700;
+}
+
+.nav-btn {
+  width:100%;
+  border:1px solid transparent;
+  background:transparent;
+  color:#aaaac2;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-radius:9px;
+  text-align:left;
+  font-size:12px;
+  margin:3px 0;
+  transition:.25s;
+}
+
+.nav-btn .ico {
+  font-size:17px;
+  width:22px;
+  text-align:center;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  color:white;
+  background:linear-gradient(100deg,#8c63ff2c,#36dcff12);
+  border-color:#9676ff35;
+}
+
+.nav-btn.active {
+  box-shadow:inset 3px 0 var(--purple);
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+}
+
+.profile {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:15px 9px;
+  border-top:1px solid var(--line);
+}
+
+.avatar {
+  width:37px;
+  height:37px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#a276ff,#21caff);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+}
+
+.profile strong {font-size:11px;display:block}
+.profile small {font-size:9px;color:var(--muted)}
+
+.main {
+  margin-left:var(--sidebar);
+  min-height:100vh;
+}
+
+.topbar {
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 35px;
+  border-bottom:1px solid var(--line);
+  background:#090914aa;
+  backdrop-filter:blur(18px);
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+
+.breadcrumb {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.breadcrumb strong {color:white}
+
+.top-actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.icon-btn {
+  width:36px;
+  height:36px;
+  border:1px solid var(--line);
+  background:#ffffff08;
+  border-radius:9px;
+  color:white;
+  font-size:16px;
+}
+
+.icon-btn:hover {border-color:var(--cyan)}
+
+.status {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:var(--green);
+  font-size:10px;
+  border:1px solid #56edb02c;
+  background:#56edb00c;
+  border-radius:20px;
+  padding:8px 12px;
+}
+
+.dot {
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 10px var(--green);
+}
+
+.content {
+  padding:30px 35px 60px;
+  max-width:1600px;
+  margin:auto;
+}
+
+.page {display:none;animation:pageIn .4s ease}
+.page.active {display:block}
+
+@keyframes pageIn {
+  from {opacity:0;transform:translateY(10px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.heading-row {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-family:Orbitron;
+  font-size:9px;
+  letter-spacing:3px;
+  margin-bottom:11px;
+}
+
+h1,h2,h3 {font-family:Orbitron}
+
+.heading-row h1 {
+  font-size:clamp(22px,3vw,32px);
+}
+
+.heading-row p {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:9px;
+  line-height:1.7;
+}
+
+.date-label {
+  color:var(--muted);
+  font-size:10px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 13px;
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:18px;
+  margin-bottom:20px;
+}
+
+.panel {
+  background:linear-gradient(145deg,#15152cdd,#0e0e1edd);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:22px;
+  min-width:0;
+  position:relative;
+  overflow:hidden;
+}
+
+.panel-title {
+  font-family:Orbitron;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.panel-sub {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:7px;
+}
+
+.brain-panel {
+  min-height:320px;
+  display:flex;
+  flex-direction:column;
+}
+
+.brain-panel::after {
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  background:#7554ff;
+  filter:blur(130px);
+  opacity:.14;
+  right:5%;
+  top:5%;
+}
+
+.brain-layout {
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  align-items:center;
+  flex:1;
+  min-height:250px;
+}
+
+.brain-copy h2 {
+  font-size:clamp(20px,3vw,30px);
+  line-height:1.35;
+  margin:18px 0 12px;
+}
+
+.brain-copy p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  max-width:260px;
+}
+
+#brain {
+  height:260px;
+  width:100%;
+  position:relative;
+  z-index:2;
+}
+
+.pill {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 10px;
+  border:1px solid #36dcff35;
+  border-radius:30px;
+  color:var(--cyan);
+  font-size:9px;
+  letter-spacing:1px;
+  width:max-content;
+}
+
+.metrics {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:20px;
+}
+
+.metric {
+  background:#111121;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:19px;
+  transition:.3s;
+}
+
+.metric:hover {
+  transform:translateY(-5px);
+  border-color:#9676ff66;
+}
+
+.metric-head {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.metric-icon {font-size:19px}
+
+.metric strong {
+  display:block;
+  font-family:Orbitron;
+  font-size:25px;
+  margin:15px 0 7px;
+}
+
+.metric small {
+  font-size:9px;
+  color:var(--green);
+}
+
+.section-grid {
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:18px;
+  margin-bottom:20px;
+}
+
+.tool-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.tool-card {
+  padding:20px;
+  border-radius:12px;
+  background:#131327;
+  border:1px solid var(--line);
+  transition:.3s;
+}
+
+.tool-card:hover {
+  transform:translateY(-6px);
+  border-color:#9676ff88;
+  box-shadow:0 10px 35px #7152ff18;
+}
+
+.tool-icon {
+  width:43px;
+  height:43px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#9b72ff35,#36dcff18);
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  margin-bottom:17px;
+}
+
+.tool-card h3 {
+  font-size:11px;
+  margin-bottom:9px;
+}
+
+.tool-card p {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+  min-height:49px;
+}
+
+.small-button {
+  background:#8d69ff18;
+  color:#c6baff;
+  border:1px solid #9676ff40;
+  border-radius:6px;
+  padding:9px 12px;
+  font-size:9px;
+  margin-top:15px;
+}
+
+.small-button:hover {background:#7650df;color:white}
+
+.chart {
+  height:180px;
+  display:flex;
+  align-items:end;
+  gap:12px;
+  padding:20px 5px 0;
+}
+
+.chart-col {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  height:100%;
+  justify-content:end;
+  gap:8px;
+}
+
+.chart-bar {
+  width:65%;
+  min-width:10px;
+  background:linear-gradient(180deg,#35ddff,#8c5dff);
+  border-radius:5px 5px 0 0;
+  box-shadow:0 0 15px #805aff35;
+  animation:grow .9s ease both;
+}
+
+@keyframes grow {from {height:0!important}}
+
+.chart-col small {color:var(--muted);font-size:9px}
+
+.activity-list {margin-top:15px}
+
+.activity {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.activity:last-child {border:0}
+
+.activity-icon {
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:9px;
+  background:#8f73ff1a;
+}
+
+.activity strong {font-size:10px;display:block}
+.activity small {font-size:9px;color:var(--muted);display:block;margin-top:5px}
+
+.page-workspace {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+}
+
+.workspace-card {
+  background:#111121;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:22px;
+  min-width:0;
+}
+
+.workspace-card h3 {
+  font-size:12px;
+  margin-bottom:10px;
+}
+
+.workspace-card > p {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+  margin-bottom:15px;
+}
+
+textarea,input,select {
+  width:100%;
+  background:#090916;
+  color:white;
+  border:1px solid #ffffff20;
+  border-radius:8px;
+  padding:13px;
+  outline:none;
+  font-size:11px;
+}
+
+textarea {min-height:145px;resize:vertical;line-height:1.7}
+input:focus,textarea:focus,select:focus {border-color:var(--cyan)}
+
+.result {
+  margin-top:13px;
+  min-height:65px;
+  padding:14px;
+  background:#090916;
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:#c5c4df;
+  font-size:11px;
+  line-height:1.8;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.action-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:12px;
+}
+
+.primary {
+  background:linear-gradient(100deg,#8e61ff,#26bfe8);
+  color:white;
+  border:0;
+  border-radius:7px;
+  padding:12px 17px;
+  font-size:10px;
+  font-weight:700;
+  box-shadow:0 0 18px #7955ff35;
+}
+
+.secondary {
+  background:#ffffff08;
+  color:#d4d0ee;
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:12px 17px;
+  font-size:10px;
+}
+
+.primary:hover,.secondary:hover {transform:translateY(-2px)}
+
+.chat-box {
+  height:310px;
+  overflow-y:auto;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#090916;
+  margin:15px 0;
+}
+
+.chat-message {
+  max-width:90%;
+  padding:12px;
+  margin:9px 0;
+  border-radius:9px;
+  font-size:11px;
+  line-height:1.7;
+  white-space:pre-wrap;
+}
+
+.bot {background:#252043;color:#e7dcff}
+.user {background:#104050;color:#e0fbff;margin-left:auto}
+
+.chat-entry {display:flex;gap:8px}
+.chat-entry input {min-width:0}
+
+.counter {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:9px;
+  margin-top:8px;
+}
+
+.quiz-choice {
+  width:100%;
+  padding:13px;
+  background:#17172e;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:8px;
+  text-align:left;
+  margin-top:9px;
+  font-size:11px;
+}
+
+.quiz-choice:hover {border-color:var(--cyan)}
+.quiz-choice:disabled {opacity:.7;cursor:default}
+
+.quiz-result {
+  margin-top:15px;
+  color:var(--cyan);
+  font-size:11px;
+  line-height:1.8;
+}
+
+.setting-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.setting-row strong {font-size:11px}
+.setting-row p {font-size:10px;color:var(--muted);margin-top:6px}
+
+.switch {
+  width:42px;
+  height:23px;
+  border:0;
+  border-radius:20px;
+  background:#45455c;
+  position:relative;
+}
+
+.switch::after {
+  content:"";
+  width:17px;
+  height:17px;
+  background:white;
+  position:absolute;
+  left:3px;
+  top:3px;
+  border-radius:50%;
+  transition:.2s;
+}
+
+.switch.on {background:#805bff}
+.switch.on::after {left:22px}
+
+footer {
+  padding:25px;
+  text-align:center;
+  border-top:1px solid var(--line);
+  color:#777794;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.mobile-toggle {display:none}
+
+body.light {
+  --bg:#e9eafa;
+  --panel:#ffffff;
+  --text:#18152c;
+  --muted:#65657d;
+  --line:#28205020;
+}
+
+body.light .sidebar,
+body.light .topbar,
+body.light .panel,
+body.light .metric,
+body.light .tool-card,
+body.light .workspace-card {background:#ffffffed}
+
+body.light input,
+body.light textarea,
+body.light select,
+body.light .chat-box,
+body.light .result {background:#f2f2fc;color:#222}
+
+body.light .nav-btn {color:#555}
+body.light .nav-btn.active {color:#281a66}
+body.light .metric strong {color:#6843ce}
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:#201a40;
+  border:1px solid #9575ff;
+  padding:13px 20px;
+  border-radius:9px;
+  font-size:11px;
+  z-index:200;
+  opacity:0;
+  transform:translateY(15px);
+  pointer-events:none;
+  transition:.3s;
+}
+
+.toast.show {opacity:1;transform:translateY(0)}
+
+@media(max-width:1050px) {
+  :root {--sidebar:210px}
+  .tool-grid {grid-template-columns:repeat(2,1fr)}
+  .metrics {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:760px) {
+  :root {--sidebar:0px}
+  .sidebar {
+    width:250px;
+    transform:translateX(-100%);
+  }
+  .sidebar.open {transform:translateX(0)}
+  .main {margin-left:0}
+  .mobile-toggle {display:block}
+  .topbar {padding:0 16px}
+  .content {padding:22px 15px 45px}
+  .hero-grid,.section-grid,.page-workspace {grid-template-columns:1fr}
+  .brain-layout {grid-template-columns:1fr 1fr}
+  .brain-copy h2 {font-size:20px}
+  #brain {height:220px}
+  .tool-grid {grid-template-columns:repeat(2,1fr)}
+  .date-label {display:none}
+}
+
+@media(max-width:430px) {
+  .metrics {grid-template-columns:repeat(2,1fr)}
+  .metric {padding:13px}
+  .metric strong {font-size:19px}
+  .tool-grid {grid-template-columns:1fr}
+  .brain-layout {grid-template-columns:1fr}
+  .brain-copy {text-align:center}
+  .brain-copy p {margin:auto}
+  #brain {height:220px}
+  .status {font-size:0}
+  .status .dot {width:8px;height:8px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<div class="ambient"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">✦</div>
+    NEURO<span>VERSE</span>
+  </div>
+
+  <div class="nav-label">MAIN MENU</div>
+  <button class="nav-btn active" data-page="dashboard"><span class="ico">◈</span> Dashboard</button>
+  <button class="nav-btn" data-page="assistant"><span class="ico">✧</span> AI Assistant</button>
+  <button class="nav-btn" data-page="summarizer"><span class="ico">▤</span> Text Studio</button>
+  <button class="nav-btn" data-page="prompt"><span class="ico">◉</span> Prompt Studio</button>
+  <button class="nav-btn" data-page="voice"><span class="ico">◖</span> Voice Lab</button>
+
+  <div class="nav-label">DISCOVER</div>
+  <button class="nav-btn" data-page="analytics"><span class="ico">▥</span> Analytics</button>
+  <button class="nav-btn" data-page="quiz"><span class="ico">◇</span> AI Challenge</button>
+
+  <div class="nav-label">PREFERENCES</div>
+  <button class="nav-btn" data-page="settings"><span class="ico">⚙</span> Settings</button>
+
+  <div class="sidebar-bottom">
+    <div class="profile">
+      <div class="avatar">N</div>
+      <div><strong>NEURO EXPLORER</strong><small>Personal Workspace</small></div>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:13px">
+      <button class="icon-btn mobile-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="breadcrumb">NEUROVERSE / <strong id="crumb">DASHBOARD</strong></div>
+    </div>
+
+    <div class="top-actions">
+      <div class="status"><span class="dot"></span> SYSTEM READY</div>
+      <button class="icon-btn" onclick="toggleTheme()" title="Change theme">◐</button>
+      <button class="icon-btn" onclick="notify('You are all caught up!')" title="Notifications">♧</button>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+
+      <div class="heading-row">
+        <div>
+          <div class="eyebrow">WELCOME TO YOUR INTELLIGENCE HUB</div>
+          <h1>Explore the Future.</h1>
+          <p>Your personal command center for creativity and AI exploration.</p>
+        </div>
+        <div class="date-label" id="date"></div>
+      </div>
+
+      <div class="hero-grid">
+
+        <div class="panel brain-panel">
+          <div class="panel-title">NEURAL CORE / 3D VISUALIZATION</div>
+          <div class="panel-sub">Interactive intelligence sphere</div>
+
+          <div class="brain-layout">
+            <div class="brain-copy">
+              <div class="pill"><span class="dot"></span> CORE ONLINE</div>
+              <h2>Intelligence<br>in Motion.</h2>
+              <p>Explore the digital neural universe. Move your mouse around the 3D core.</p>
+              <button class="small-button" onclick="navigate('assistant')">ENTER AI SPACE ↗</button>
+            </div>
+            <div id="brain"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">NEURAL ACTIVITY</div>
+          <div class="panel-sub">Illustrative visual activity chart</div>
+          <div class="chart">
+            <div class="chart-col"><div class="chart-bar" style="height:35%"></div><small>MON</small></div>
+            <div class="chart-col"><div class="chart-bar" style="height:55%"></div><small>TUE</small></div>
+            <div class="chart-col"><div class="chart-bar" style="height:43%"></div><small>WED</small></div>
+            <div class="chart-col"><div class="chart-bar" style="height:78%"></div><small>THU</small></div>
+            <div class="chart-col"><div class="chart-bar" style="height:62%"></div><small>FRI</small></div>
+            <div class="chart-col"><div class="chart-bar" style="height:95%"></div><small>SAT</small></div>
+            <div class="chart-col"><div class="chart-bar" style="height:70%"></div><small>SUN</small></div>
+          </div>
+          <p style="color:var(--muted);font-size:9px;margin-top:15px">Sample visualization — not live analytics.</p>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-head"><span>AI MODULES</span><span class="metric-icon">✧</span></div>
+          <strong>06</strong><small>Interactive tools</small>
+        </div>
+        <div class="metric">
+          <div class="metric-head"><span>3D EXPERIENCE</span><span class="metric-icon">◉</span></div>
+          <strong>ON</strong><small>Neural core active</small>
+        </div>
+        <div class="metric">
+          <div class="metric-head"><span>WORKSPACE</span><span class="metric-icon">▤</span></div>
+          <strong>04</strong><small>Creative modules</small>
+        </div>
+        <div class="metric">
+          <div class="metric-head"><span>IDEA POTENTIAL</span><span class="metric-icon">∞</span></div>
+          <strong>∞</strong><small>Explore new ideas</small>
+        </div>
+      </div>
+
+      <div class="section-grid">
+        <div class="panel">
+          <div class="panel-title">AI TOOLKIT</div>
+          <div class="panel-sub">Jump directly into a workspace</div>
+
+          <div class="tool-grid" style="margin-top:20px">
+            <div class="tool-card">
+              <div class="tool-icon">🤖</div>
+              <h3>AI ASSISTANT</h3>
+              <p>Explore the interactive chat demo.</p>
+              <button class="small-button" onclick="navigate('assistant')">OPEN ↗</button>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon">📝</div>
+              <h3>TEXT STUDIO</h3>
+              <p>Summarize your text instantly.</p>
+              <button class="small-button" onclick="navigate('summarizer')">OPEN ↗</button>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon">🎨</div>
+              <h3>PROMPT STUDIO</h3>
+              <p>Build creative AI image prompts.</p>
+              <button class="small-button" onclick="navigate('prompt')">OPEN ↗</button>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon">🎙️</div>
+              <h3>VOICE LAB</h3>
+              <p>Convert speech to text.</p>
+              <button class="small-button" onclick="navigate('voice')">OPEN ↗</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">RECENT ACTIVITY</div>
+          <div class="panel-sub">Your current session</div>
+          <div class="activity-list" id="activityList">
+            <div class="activity"><div class="activity-icon">✦</div><div><strong>Neuroverse initialized</strong><small>System ready</small></div></div>
+            <div class="activity"><div class="activity-icon">◉</div><div><strong>Neural core loaded</strong><small>3D scene starting</small></div></div>
+            <div class="activity"><div class="activity-icon">▤</div><div><strong>Workspace available</strong><small>Explore your AI tools</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSISTANT -->
+    <section class="page" id="assistant">
+      <div class="heading-row">
+        <div><div class="eyebrow">01 / CONVERSATIONAL INTERFACE</div><h1>AI Assistant</h1><p>Talk with your browser-based NeuroBot demo.</p></div>
+      </div>
+
+      <div class="workspace-card">
+        <div class="pill">✧ NEUROBOT / DEMO MODE</div>
+        <div class="chat-box" id="chatBox">
+          <div class="chat-message bot">Hello, explorer! Welcome to Neuroverse. Ask me about artificial intelligence, machine learning, technology or space.</div>
+        </div>
+        <div class="chat-entry">
+          <input id="chatInput" placeholder="Ask something..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button class="primary" onclick="sendChat()">SEND ↗</button>
+        </div>
+        <div class="action-row">
+          <button class="secondary" onclick="quickAsk('What is artificial intelligence?')">What is AI?</button>
+          <button class="secondary" onclick="quickAsk('Explain machine learning')">Machine Learning</button>
+          <button class="secondary" onclick="quickAsk('Tell me about space')">Space</button>
+        </div>
+        <p style="color:var(--muted);font-size:9px;margin-top:15px">Demo responses are generated locally. This is not a connected AI model.</p>
+      </div>
+    </section>
+
+    <!-- SUMMARIZER -->
+    <section class="page" id="summarizer">
+      <div class="heading-row">
+        <div><div class="eyebrow">02 / LANGUAGE INTELLIGENCE</div><h1>Text Studio</h1><p>Transform long text into concise summaries.</p></div>
+      </div>
+
+      <div class="page-workspace">
+        <div class="workspace-card">
+          <h3>INPUT DOCUMENT</h3>
+          <textarea id="sourceText" placeholder="Paste your paragraph or document here..." oninput="updateWordCount()"></textarea>
+          <div class="counter"><span id="wordCount">0 words</span><span>Browser-based summarizer</span></div>
+          <div class="action-row">
+            <button class="primary" onclick="summarize()">GENERATE SUMMARY ✦</button>
+            <button class="secondary" onclick="clearText()">CLEAR</button>
+          </div>
+        </div>
+        <div class="workspace-card">
+          <h3>GENERATED SUMMARY</h3>
+          <div class="result" id="summaryResult">Your summary will appear here...</div>
+          <div class="action-row">
+            <button class="primary" onclick="copyText('summaryResult')">COPY SUMMARY</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMPT STUDIO -->
+    <section class="page" id="prompt">
+      <div class="heading-row">
+        <div><div class="eyebrow">03 / CREATIVE INTELLIGENCE</div><h1>Prompt Studio</h1><p>Create detailed prompts for external AI image generators.</p></div>
+      </div>
+
+      <div class="workspace-card">
+        <h3>DESIGN YOUR IDEA</h3>
+        <p>Describe what you want to create.</p>
+        <input id="promptIdea" placeholder="Example: futuristic city in the clouds">
+        <div style="height:15px"></div>
+        <div class="page-workspace">
+          <div><label style="font-size:10px;color:var(--muted)">VISUAL STYLE</label>
+            <select id="promptStyle">
+              <option>Cinematic 3D Render</option>
+              <option>Photorealistic</option>
+              <option>Cyberpunk</option>
+              <option>Minimalist</option>
+              <option>Fantasy Concept Art</option>
+              <option>Futuristic Sci-Fi</option>
+            </select>
+          </div>
+          <div><label style="font-size:10px;color:var(--muted)">COLOR THEME</label>
+            <select id="promptColor">
+              <option>Purple and Cyan Neon</option>
+              <option>Blue and Silver</option>
+              <option>Gold and Black</option>
+              <option>Red and Orange</option>
+              <option>Pastel Dream</option>
+            </select>
+          </div>
+        </div>
+        <div class="action-row">
+          <button class="primary" onclick="generatePrompt()">GENERATE PROMPT ✦</button>
+        </div>
+        <div class="result" id="promptResult">Your creative prompt will appear here...</div>
+        <div class="action-row">
+          <button class="secondary" onclick="copyText('promptResult')">COPY PROMPT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOICE -->
+    <section class="page" id="voice">
+      <div class="heading-row">
+        <div><div class="eyebrow">04 / SPEECH TECHNOLOGY</div><h1>Voice Lab</h1><p>Convert spoken words into text using your browser.</p></div>
+      </div>
+
+      <div class="workspace-card">
+        <div class="tool-icon">🎙️</div>
+        <h3>VOICE RECOGNITION</h3>
+        <p>Allow microphone access when your browser requests permission.</p>
+        <select id="voiceLanguage">
+          <option value="en-IN">English (India)</option>
+          <option value="en-US">English (US)</option>
+          <option value="ta-IN">Tamil</option>
+          <option value="hi-IN">Hindi</option>
+        </select>
+        <div class="action-row">
+          <button class="primary" onclick="startVoice()">START LISTENING 🎙</button>
+          <button class="secondary" onclick="stopVoice()">STOP</button>
+        </div>
+        <p id="voiceStatus" style="color:var(--cyan);margin-top:15px;font-size:10px">Voice system ready.</p>
+        <textarea id="voiceOutput" placeholder="Your transcription appears here..." style="margin-top:15px"></textarea>
+        <button class="secondary" onclick="copyText('voiceOutput')">COPY TEXT</button>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="page" id="analytics">
+      <div class="heading-row">
+        <div><div class="eyebrow">05 / INTELLIGENCE REPORTS</div><h1>Analytics</h1><p>Visual overview of the platform modules.</p></div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="metric-head">AI MODULES</div><strong>06</strong><small>Available modules</small></div>
+        <div class="metric"><div class="metric-head">3D CORE</div><strong>ON</strong><small>Visualization module</small></div>
+        <div class="metric"><div class="metric-head">DESIGN</div><strong>ULTRA</strong><small>Interface edition</small></div>
+        <div class="metric"><div class="metric-head">PLATFORM</div><strong>WEB</strong><small>Browser experience</small></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">MODULE PERFORMANCE VISUALIZATION</div>
+        <div class="panel-sub">Illustrative data, not measured performance</div>
+        <div class="chart" style="height:250px">
+          <div class="chart-col"><div class="chart-bar" style="height:50%"></div><small>CHAT</small></div>
+          <div class="chart-col"><div class="chart-bar" style="height:80%"></div><small>TEXT</small></div>
+          <div class="chart-col"><div class="chart-bar" style="height:65%"></div><small>PROMPT</small></div>
+          <div class="chart-col"><div class="chart-bar" style="height:40%"></div><small>VOICE</small></div>
+          <div class="chart-col"><div class="chart-bar" style="height:90%"></div><small>3D</small></div>
+          <div class="chart-col"><div class="chart-bar" style="height:75%"></div><small>QUIZ</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="page" id="quiz">
+      <div class="heading-row">
+        <div><div class="eyebrow">06 / KNOWLEDGE CHALLENGE</div><h1>AI Challenge</h1><p>Test your knowledge with an interactive quiz.</p></div>
+      </div>
+
+      <div class="workspace-card" style="max-width:650px">
+        <div class="pill">NEURAL KNOWLEDGE TEST</div>
+        <h3 id="questionNumber" style="margin-top:20px">QUESTION 01 / 05</h3>
+        <p id="questionText" style="margin:20px 0;font-size:14px;color:var(--text)">What does AI stand for?</p>
+        <div id="quizOptions"></div>
+        <div class="quiz-result" id="quizResult">Choose your answer to continue.</div>
+        <div class="action-row">
+          <button class="primary" onclick="nextQuestion()" id="nextQuestion" disabled>NEXT QUESTION →</button>
+          <button class="secondary" onclick="restartQuiz()">RESTART</button>
+        </div>
+        <p id="scoreText" style="margin-top:18px;color:var(--muted);font-size:10px">Score: 0</p>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="settings">
+      <div class="heading-row">
+        <div><div class="eyebrow">07 / PERSONALIZATION</div><h1>Settings</h1><p>Customize your Neuroverse experience.</p></div>
+      </div>
+
+      <div class="workspace-card">
+        <h3>INTERFACE PREFERENCES</h3>
+        <div class="setting-row">
+          <div><strong>Light / Dark Theme</strong><p>Switch between interface themes.</p></div>
+          <button class="primary" onclick="toggleTheme()">CHANGE THEME</button>
+        </div>
+        <div class="setting-row">
+          <div><strong>3D Neural Visualization</strong><p>Enable the animated 3D experience.</p></div>
+          <button class="switch on" id="visualSwitch" onclick="toggleVisual()"></button>
+        </div>
+        <div class="setting-row">
+          <div><strong>Reset Workspace</strong><p>Clear your text and demo chat.</p></div>
+          <button class="secondary" onclick="resetWorkspace()">RESET</button>
+        </div>
+        <div class="setting-row">
+          <div><strong>About Neuroverse</strong><p>AI exploration and creative technology interface.</p></div>
+          <span class="pill">VERSION 2.0</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>✦ NEUROVERSE — INTELLIGENCE REIMAGINED · 2026 ✦</footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Navigation
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll(".nav-btn");
+
+function navigate(page) {
+  pages.forEach(p => p.classList.toggle("active",p.id===page));
+  navButtons.forEach(b => b.classList.toggle("active",b.dataset.page===page));
+  document.getElementById("crumb").textContent=page.toUpperCase();
+  document.getElementById("sidebar").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(page==="quiz" && !quizStarted) restartQuiz();
+}
+
+navButtons.forEach(button => {
+  button.addEventListener("click",()=>navigate(button.dataset.page));
+});
+
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("open");
+}
+
+// Date
+document.getElementById("date").textContent =
+  new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+
+// Toast
+let toastTimer;
+function notify(message) {
+  const toast=document.getElementById("toast");
+  toast.textContent=message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
+}
+
+// Theme
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  notify("Theme updated");
+}
+
+// 3D visibility
+let visualEnabled=true;
+function toggleVisual() {
+  visualEnabled=!visualEnabled;
+  document.getElementById("visualSwitch").classList.toggle("on",visualEnabled);
+  document.getElementById("brain").style.visibility=visualEnabled?"visible":"hidden";
+  notify(visualEnabled?"3D visualization enabled":"3D visualization hidden");
+}
+
+// Chat demo
+function addChat(text,type) {
+  const box=document.getElementById("chatBox");
+  const div=document.createElement("div");
+  div.className="chat-message "+type;
+  div.textContent=text;
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+
+function quickAsk(text) {
+  document.getElementById("chatInput").value=text;
+  sendChat();
+}
+
+function sendChat() {
+  const input=document.getElementById("chatInput");
+  const text=input.value.trim();
+  if(!text)return;
+
+  addChat(text,"user");
+  input.value="";
+
+  const q=text.toLowerCase();
+  let reply="I'm NeuroBot, a local demo assistant. A secure AI backend can connect this interface to a real language model.";
+
+  if(q.includes("hello")||q.includes("hi")) {
+    reply="Hello, explorer! Welcome to Neuroverse. What would you like to discover?";
+  } else if(q.includes("artificial intelligence")||q.includes("what is ai")) {
+    reply="Artificial Intelligence is a field of computer science that develops systems capable of tasks such as learning, reasoning, recognizing patterns and understanding language.";
+  } else if(q.includes("machine learning")) {
+    reply="Machine learning is a branch of AI that uses data to identify patterns and make predictions or decisions.";
+  } else if(q.includes("deep learning")) {
+    reply="Deep learning uses multi-layered neural networks to learn complex patterns from data.";
+  } else if(q.includes("space")) {
+    reply="Space is an enormous universe of stars, galaxies and planets. AI can help scientists analyse telescope images and explore space data.";
+  } else if(q.includes("thank")) {
+    reply="You're welcome! Keep exploring and creating.";
+  }
+
+  setTimeout(()=>addChat(reply,"bot"),350);
+}
+
+// Text summarizer
+function updateWordCount() {
+  const text=document.getElementById("sourceText").value.trim();
+  const count=text?text.split(/\s+/).length:0;
+  document.getElementById("wordCount").textContent=count+" words";
+}
+
+function summarize() {
+  const text=document.getElementById("sourceText").value.trim();
+  const result=document.getElementById("summaryResult");
+
+  if(text.length<30) {
+    result.textContent="Please enter at least 30 characters.";
+    return;
+  }
+
+  const sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
+  const words=text.toLowerCase().match(/\b[a-z]{3,}\b/g)||[];
+  const stop=new Set(["the","and","for","are","but","not","you","with","this","that","was","were","from","have","has","had","they","their","them","into","about","can","will","would","there","then","than","also","which","when","where","what","who","how","all","any","our","your","its"]);
+
+  const frequency={};
+  words.forEach(word=>{
+    if(!stop.has(word))frequency[word]=(frequency[word]||0)+1;
+  });
+
+  const ranked=sentences.map((sentence,index)=>{
+    const terms=sentence.toLowerCase().match(/\b[a-z]{3,}\b/g)||[];
+    const score=terms.reduce((sum,word)=>sum+(frequency[word]||0),0)/Math.max(terms.length,1);
+    return {sentence,index,score};
+  });
+
+  const selected=ranked.sort((a,b)=>b.score-a.score)
+    .slice(0,Math.max(1,Math.ceil(sentences.length*.3)))
+    .sort((a,b)=>a.index-b.index);
+
+  result.textContent=selected.map(item=>item.sentence.trim()).join(" ");
+  notify("Summary generated");
+}
+
+function clearText() {
+  document.getElementById("sourceText").value="";
+  document.getElementById("summaryResult").textContent="Your summary will appear here...";
+  updateWordCount();
+}
+
+// Prompt studio
+function generatePrompt() {
+  const idea=document.getElementById("promptIdea").value.trim();
+  if(!idea){notify("Enter your idea first");return;}
+
+  const style=document.getElementById("promptStyle").value;
+  const color=document.getElementById("promptColor").value;
+
+  document.getElementById("promptResult").textContent =
+    `${idea}, ${style}, ${color} color palette, highly detailed composition, professional lighting, volumetric light rays, intricate materials, depth of field, dramatic cinematic atmosphere, ultra detailed, premium digital artwork, 8K visual quality.`;
+
+  notify("Creative prompt generated");
+}
+
+// Copy utility
+async function copyText(id) {
+  const el=document.getElementById(id);
+  const text=el.value!==undefined?el.value:el.textContent;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    notify("Copied to clipboard");
+  } catch(e) {
+    notify("Select the text and copy manually");
+  }
+}
+
+// Voice
+let recognition=null;
+
+function startVoice() {
+  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const status=document.getElementById("voiceStatus");
+
+  if(!Speech) {
+    status.textContent="Speech recognition is not supported in this browser.";
+    return;
+  }
+
+  if(recognition) {
+    try{recognition.stop()}catch(e){}
+  }
+
+  recognition=new Speech();
+  recognition.lang=document.getElementById("voiceLanguage").value;
+  recognition.interimResults=true;
+  recognition.continuous=true;
+
+  status.textContent="Listening...";
+
+  recognition.onresult=event=>{
+    let transcript="";
+    for(let i=0;i<event.results.length;i++) {
+      transcript+=event.results[i][0].transcript;
+    }
+    document.getElementById("voiceOutput").value=transcript;
+  };
+
+  recognition.onerror=()=>{
+    status.textContent="Microphone or recognition error.";
+  };
+
+  recognition.onend=()=>{
+    status.textContent="Voice session ended.";
+  };
+
+  try{recognition.start()}catch(e){
+    status.textContent="Unable to start. Try again.";
+  }
+}
+
+function stopVoice() {
+  if(recognition) {
+    recognition.stop();
+    recognition=null;
+  }
+  document.getElementById("voiceStatus").textContent="Stopped.";
+}
+
+// Quiz
+const questions=[
+  {q:"What does AI stand for?",a:["Automated Internet","Artificial Intelligence","Advanced Interface","Applied Information"],correct:1},
+  {q:"Which is a branch of AI?",a:["Machine Learning","Keyboard Design","File Storage","Web Hosting"],correct:0},
+  {q:"What is a neural network inspired by?",a:["Human Brain","Solar System","Computer Monitor","Printer"],correct:0},
+  {q:"Which technology can understand spoken language?",a:["Speech Recognition","Image Compression","File Transfer","Screen Capture"],correct:0},
+  {q:"What is data used for in machine learning?",a:["Training Models","Charging Batteries","Cooling Systems","Printing Pages"],correct:0}
+];
+
+let quizIndex=0,quizScore=0,quizAnswered=false,quizStarted=false;
+
+function restartQuiz() {
+  quizIndex=0;
+  quizScore=0;
+  quizAnswered=false;
+  quizStarted=true;
+  showQuestion();
+}
+
+function showQuestion() {
+  const q=questions[quizIndex];
+  document.getElementById("questionNumber").textContent=`QUESTION ${String(quizIndex+1).padStart(2,"0")} / 05`;
+  document.getElementById("questionText").textContent=q.q;
+  document.getElementById("quizResult").textContent="Choose your answer.";
+  document.getElementById("scoreText").textContent="Score: "+quizScore;
+  document.getElementById("nextQuestion").disabled=true;
+  document.getElementById("nextQuestion").textContent=quizIndex===4?"VIEW RESULT →":"NEXT QUESTION →";
+
+  const options=document.getElementById("quizOptions");
+  options.innerHTML="";
+
+  q.a.forEach((answer,index)=>{
+    const button=document.createElement("button");
+    button.className="quiz-choice";
+    button.textContent=String.fromCharCode(65+index)+". "+answer;
+    button.onclick=()=>selectAnswer(index);
+    options.appendChild(button);
+  });
+}
+
+function selectAnswer(index) {
+  if(quizAnswered)return;
+  quizAnswered=true;
+
+  const correct=questions[quizIndex].correct===index;
+  if(correct)quizScore++;
+
+  document.querySelectorAll(".quiz-choice").forEach((button,i)=>{
+    button.disabled=true;
+    if(i===questions[quizIndex].correct)button.style.borderColor="#56edb0";
+    else if(i===index&&!correct)button.style.borderColor="#ff7272";
+  });
+
+  document.getElementById("quizResult").textContent=correct?"✓ Correct answer!":"✕ Not quite. The correct answer is "+questions[quizIndex].a[questions[quizIndex].correct]+".";
+  document.getElementById("scoreText").textContent="Score: "+quizScore;
+  document.getElementById("nextQuestion").disabled=false;
+}
+
+function nextQuestion() {
+  if(!quizAnswered)return;
+
+  if(quizIndex===4) {
+    document.getElementById("questionNumber").textContent="CHALLENGE COMPLETE";
+    document.getElementById("questionText").textContent=`You scored ${quizScore} out of 5!`;
+    document.getElementById("quizOptions").innerHTML="";
+    document.getElementById("quizResult").textContent=quizScore>=4?"Excellent work, AI explorer!":"Keep learning and try again!";
+    document.getElementById("nextQuestion").disabled=true;
+    document.getElementById("nextQuestion").textContent="COMPLETED";
+    return;
+  }
+
+  quizIndex++;
+  quizAnswered=false;
+  showQuestion();
+}
+
+// Reset
+function resetWorkspace() {
+  clearText();
+  document.getElementById("chatBox").innerHTML="";
+  addChat("Hello! Your demo chat has been reset.","bot");
+  document.getElementById("promptIdea").value="";
+  document.getElementById("promptResult").textContent="Your creative prompt will appear here...";
+  document.getElementById("voiceOutput").value="";
+  notify("Workspace reset");
+}
+
+// Animated background particles
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
+
+function resizeCanvas() {
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  particles=Array.from({length:100},()=>({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.5+.3,
+    v:Math.random()*.35+.08,
+    a:Math.random()
+  }));
+}
+
+function drawParticles() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach(p=>{
+    p.y-=p.v;
+    if(p.y<0)p.y=canvas.height;
+    p.a+=(Math.random()-.5)*.025;
+    p.a=Math.max(.2,Math.min(1,p.a));
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(150,190,255,${p.a})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(drawParticles);
+}
+
+window.addEventListener("resize",resizeCanvas);
+resizeCanvas();
+drawParticles();
+
+// Three.js 3D neural core
+import("three").then(THREE=>{
+  const host=document.getElementById("brain");
+  const scene=new THREE.Scene();
+
+  const camera=new THREE.PerspectiveCamera(
+    45,host.clientWidth/host.clientHeight,.1,100
+  );
+  camera.position.z=5;
+
+  const renderer=new THREE.WebGLRenderer({
+    alpha:true,
+    antialias:true
+  });
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(host.clientWidth,host.clientHeight);
+  host.appendChild(renderer.domElement);
+
+  const group=new THREE.Group();
+  scene.add(group);
+
+  const core=new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.2,4),
+    new THREE.MeshStandardMaterial({
+      color:0x6945d9,
+      emissive:0x321b8a,
+      emissiveIntensity:1.2,
+      wireframe:true,
+      metalness:.7,
+      roughness:.3
+    })
+  );
+  group.add(core);
+
+  const inner=new THREE.Mesh(
+    new THREE.IcosahedronGeometry(.95,3),
+    new THREE.MeshBasicMaterial({
+      color:0x2ddfff,
+      wireframe:true,
+      transparent:true,
+      opacity:.23
+    })
+  );
+  group.add(inner);
+
+  const nodes=[];
+  const nodeMaterial=new THREE.MeshBasicMaterial({color:0x75eaff});
+  const nodeGeometry=new THREE.SphereGeometry(.022,8,8);
+
+  for(let i=0;i<120;i++) {
+    const y=1-(i/119)*2;
+    const r=Math.sqrt(1-y*y);
+    const angle=i*Math.PI*(3-Math.sqrt(5));
+
+    const point=new THREE.Vector3(
+      Math.cos(angle)*r*1.75,
+      y*1.75,
+      Math.sin(angle)*r*1.75
+    );
+
+    nodes.push(point);
+
+    const node=new THREE.Mesh(nodeGeometry,nodeMaterial);
+    node.position.copy(point);
+    group.add(node);
+  }
+
+  const positions=[];
+
+  for(let i=0;i<nodes.length;i++) {
+    for(let j=i+1;j<nodes.length;j++) {
+      if(nodes[i].distanceTo(nodes[j])<.6) {
+        positions.push(
+          nodes[i].x,nodes[i].y,nodes[i].z,
+          nodes[j].x,nodes[j].y,nodes[j].z
+        );
+      }
+    }
+  }
+
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+
+  const connections=new THREE.LineSegments(
+    geometry,
+    new THREE.LineBasicMaterial({
+      color:0x8c78ff,
+      transparent:true,
+      opacity:.4
+    })
+  );
+  group.add(connections);
+
+  scene.add(new THREE.AmbientLight(0x8baaff,2));
+
+  const pointLight=new THREE.PointLight(0x7d4dff,35);
+  pointLight.position.set(2,3,4);
+  scene.add(pointLight);
+
+  let mx=0,my=0;
+
+  host.addEventListener("pointermove",event=>{
+    const rect=host.getBoundingClientRect();
+    mx=((event.clientX-rect.left)/rect.width-.5)*.8;
+    my=((event.clientY-rect.top)/rect.height-.5)*.8;
+  });
+
+  function render() {
+    requestAnimationFrame(render);
+    group.rotation.y+=(mx-group.rotation.y)*.025;
+    group.rotation.x+=(my-group.rotation.x)*.025;
+    inner.rotation.y-=.003;
+    core.rotation.x+=.001;
+    renderer.render(scene,camera);
+  }
+
+  render();
+
+  const observer=new ResizeObserver(()=>{
+    const w=host.clientWidth;
+    const h=host.clientHeight;
+    if(!w||!h)return;
+    camera.aspect=w/h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w,h);
+  });
+  observer.observe(host);
+
+}).catch(()=>{
+  document.getElementById("brain").textContent="3D engine could not load. Check your internet connection.";
+});
+
+restartQuiz();
+</script>
+
+</body>
+</html>
